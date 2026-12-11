@@ -1,0 +1,17 @@
+{
+  "name": "콘텐츠 제작 현황 · 태화가 필요해",
+  "short_name": "제작 현황",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eef0f5",
+  "theme_color": "#eef0f5",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
