@@ -12,24 +12,34 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="제작 현황">
 <style>
-  html, body { margin: 0; height: 100%; background: #eef0f5; overflow: hidden; }
-  iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; }
-  .wait { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; font: 600 14px -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif; color: #6e6e73; }
+  html, body { margin: 0; height: 100%; background: #eef0f5; }
+  .wait { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; font: 600 14px/1.5 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; color: #6e6e73; }
 </style>
 </head>
 <body>
-<div class="wait">불러오는 중…</div>
+<div class="wait" id="wait">불러오는 중…</div>
 <script>
-  // 보드(구글 Apps Script 웹앱)를 화면 가득 띄운다. 앱으로 설치해 열면 app=1을 붙여 문서를 앱 안에서 연다.
+  // 보드 화면을 구글 로그인 정보 없이 받아 와서 그린다. 그래서 어느 구글 계정으로 로그인돼 있든(여러 개여도) 열린다.
   var BOARD = 'https://script.google.com/macros/s/AKfycbz0gU3aQZRDwVdmfIlylcBKxIBtqruI6K98Xrgr0KAEOTQYBjvaXjQammMsH2tnicFd1A/exec';
   var app = ['standalone', 'minimal-ui', 'window-controls-overlay', 'fullscreen'].some(function (m) {
     return window.matchMedia && matchMedia('(display-mode: ' + m + ')').matches;
   }) || navigator.standalone === true;
-  var f = document.createElement('iframe');
-  f.src = BOARD + (app ? '?app=1' : '');
-  f.title = '콘텐츠 제작 현황';
-  f.allow = 'clipboard-read; clipboard-write; fullscreen';
-  document.body.appendChild(f);
+  var q = new URLSearchParams(location.search);
+  q.set('shell', '1');
+  if (app) q.set('app', '1');
+  function load(n) {
+    fetch(BOARD + '?' + q.toString(), { credentials: 'omit', cache: 'no-store', redirect: 'follow' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+      .then(function (html) {
+        if (html.indexOf('const BOOT') < 0) throw new Error('bad');
+        document.open(); document.write(html); document.close();
+      })
+      .catch(function () {
+        if (n < 2) return setTimeout(function () { load(n + 1); }, 1500);
+        document.getElementById('wait').innerHTML = '보드를 불러오지 못했어요.<br>인터넷 연결을 확인하고 새로고침해 주세요.';
+      });
+  }
+  load(0);
 </script>
 </body>
 </html>
