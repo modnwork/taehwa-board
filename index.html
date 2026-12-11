@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>콘텐츠 제작 현황 · 태화가 필요해</title>
+<meta name="theme-color" content="#eef0f5">
+<meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="제작 현황">
+<style>
+  html, body { margin: 0; height: 100%; background: #eef0f5; overflow: hidden; }
+  iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; }
+  .wait { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; font: 600 14px -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif; color: #6e6e73; }
+</style>
+</head>
+<body>
+<div class="wait">불러오는 중…</div>
+<script>
+  // 보드(구글 Apps Script 웹앱)를 화면 가득 띄운다. 앱으로 설치해 열면 app=1을 붙여 문서를 앱 안에서 연다.
+  var BOARD = 'https://script.google.com/macros/s/AKfycbz0gU3aQZRDwVdmfIlylcBKxIBtqruI6K98Xrgr0KAEOTQYBjvaXjQammMsH2tnicFd1A/exec';
+  var app = ['standalone', 'minimal-ui', 'window-controls-overlay', 'fullscreen'].some(function (m) {
+    return window.matchMedia && matchMedia('(display-mode: ' + m + ')').matches;
+  }) || navigator.standalone === true;
+  var f = document.createElement('iframe');
+  f.src = BOARD + (app ? '?app=1' : '');
+  f.title = '콘텐츠 제작 현황';
+  f.allow = 'clipboard-read; clipboard-write; fullscreen';
+  document.body.appendChild(f);
+</script>
+</body>
+</html>
